@@ -55,7 +55,7 @@ def create_access_token(data):
 
 #jwt token verification
 def verify_token(token):
-    try:
+    try:  
         payload = jwt.decode(
             token,
             SECRET_KEY,
