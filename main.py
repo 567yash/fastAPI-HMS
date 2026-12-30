@@ -63,5 +63,64 @@ def my_appointments(Current_user: dict = Depends(require_role("patient"))):
 def patient_profile(Current_user: dict = Depends(require_role("patient"))):
     return{'message':"patient profile reteieved  Succesfully"}
 
+#Doctor Routes
 
 
+@app.get("/doctor/slots")
+def my_slots(Current_user: dict = Depends(require_role("doctor"))):
+    return{'message':"doctor  slots reteieved  Succesfully"}
+
+@app.post("/doctor/slots")
+def create_slot(slot:SlotCreate,Current_user: dict = Depends(require_role("doctor"))):
+    return{'message':"slots created  Succesfully"}
+
+@app.put("/doctor/slots/{slot_id}")
+def create_slot(slot_id:int,slot:SlotUpdate,Current_user: dict = Depends(require_role("doctor"))):
+    return{'message':"slots updated  Succesfully"}
+
+@app.delete("/doctor/slots/{slot_id}")
+def delete_slot(slot_id:int,Current_user: dict = Depends(require_role("doctor"))):
+    return{'message':"slots deleted  Succesfully"}
+
+@app.get("/doctor/appontments}")
+def doctor_appointments(Current_user: dict = Depends(require_role("doctor"))):
+    return{'message':"doctor appontments retrieved Succesfully"}
+
+@app.patch("/doctor/appontments/{appointment_id}}")
+def update_appointments(appointment_id:int,data:AppointmentStatusUpdate,Current_user: dict = Depends(require_role("doctor"))):
+    return{'message':" appontment status updated Succesfully"}
+
+@app.get("/doctor/profile}")
+def doctor_profile(Current_user: dict = Depends(require_role("doctor"))):
+    return{'message':"doctor profile retrieved Succesfully"}
+
+
+#admin
+
+@app.get("/admin/doctors}")
+def all_doctors(Current_user: dict = Depends(require_role("admin"))):
+    return{'message':"all doctors retrieved Succesfully"}
+
+@app.patch("/admin/doctors/{doctor_id}/reject}")
+def reject_doctor(doctor_id:int,Current_user: dict = Depends(require_role("admin"))):
+    return{'message':" doctor rejected Succesfully"}
+
+@app.patch("/admin/doctors/{doctor_id}/approve}")
+def approve_doctor(doctor_id:int,Current_user: dict = Depends(require_role("admin"))):
+    return{'message':" doctor approved Succesfully"}
+
+@app.put("/admin/doctors/{doctor_id}}")
+def edit_doctor(doctor_id:int,docotor:DoctorUpdate,Current_user: dict = Depends(require_role("admin"))):
+    return{'message':" doctor updated Succesfully"}
+
+@app.get("/admin/patients")
+def all_patient(Current_user: dict = Depends(require_role("admin"))):
+    return{'message':" doctor updated Succesfully"}
+
+@app.put("/admin/patients/{patient_id}")
+def  edit_patient(patient_id:int,patient:patientUpdate,Current_user: dict = Depends(require_role("admin"))):
+    return{'message':" doctor updated Succesfully"}
+
+# @app.put("/admin/patients/{patient_id}")
+# def  edit_patient(Current_user: dict = Depends(require_role("admin"))):
+#     return{'message':" doctor updated Succesfully"}
