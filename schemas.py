@@ -4,14 +4,16 @@ from typing import Optional,Literal
 
 #auth models
 class UserRegister(BaseModel):
-    name:str
-    email : EmailStr
-    password : str
-    role:Literal["Patient","Doctor"]
+    name: str
+    email: EmailStr
+    password: str
+    role: Literal["patient", "doctor"]
+    specialization: Optional[str] = None
+    Experiance_years: Optional[int] = None
 
 class UserLogin(BaseModel):
-    email:EmailStr
-    passwword:str
+    email: EmailStr
+    password: str
 
 #Doctor models
 class DoctorResponse(BaseModel):
@@ -31,8 +33,8 @@ class SlotCreate(BaseModel):
     slot_date:date
     slot_time:time
 class SlotUpdate(BaseModel):
-    slot_date = Optional[date] = None
-    slot_tim = Optional[time] = None
+    slot_date: Optional[date] = None
+    slot_time: Optional[time] = None
 
 #Appointment models 
 class AppointmentCreate(BaseModel):
@@ -43,7 +45,7 @@ class AppointmentStatusUpdate(BaseModel):
 
 #Patient Models 
 class patientUpdate(BaseModel):
-    name:Optional[str] = None
-    email = Optional[EmailStr] = None
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
 
 
